@@ -14,6 +14,7 @@ Load processed data into Postgres for SQL querying.
 
 ## Project Structure
 instacart_etl/
+
 │── pipelines/               # Reusable ETL pipelines (OOP-based)
 
 │   ├── base.py               # Base Pipeline class

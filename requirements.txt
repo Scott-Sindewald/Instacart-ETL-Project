@@ -1,0 +1,14 @@
+# ETL and data processing
+pandas>=2.0.0
+numpy>=1.25.0
+
+# Database connectivity
+SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Kaggle API
+kaggle>=1.5.16
+python-dotenv>=1.0.0
+
+# Optional: for pretty printing or progress bars
+tqdm>=4.66.0

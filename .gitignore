@@ -1,0 +1,3 @@
+instacart/*
+.env
+data/*.csv

@@ -1,133 +1,116 @@
 # Instacart ETL Project
 ## Overview
 
-This project demonstrates a modular ETL workflow using Python, Pandas, and PostgreSQL. It leverages the Instacart Market Basket Analysis dataset from Kaggle to practice:
+This project is a learning-focused ETL pipeline built around the Instacart Market Basket Analysis dataset.
+The goal is to:
 
-Python OOP for ETL pipelines
+Practice Python fundamentals (functions, classes, exceptions, pandas).
 
-Data loading, transformation, and aggregation
+Refresh SQL skills (joins, subqueries, window functions).
 
-Writing SQL queries including joins, subqueries, and window functions
+Design modular ETL pipelines with OOP principles.
 
-Storing processed data in PostgreSQL
-
-The architecture separates concerns into:
-
-DataLoader (loader.py) — handles CSV ingestion
-
-Base Pipeline (base.py) — abstract class defining extract → transform → load
-
-Pipeline subclasses (pipelines/) — perform specific transformations
-
-Run script (run.py) — orchestrates all pipelines and writes to Postgres
+Load processed data into Postgres for SQL querying.
 
 ## Project Structure
 instacart_etl/
-│── venv/                     # Virtual environment (ignored in git)
-│── data/                     # Raw/downloaded CSVs (ignored in git)
-│── etl/
-│   ├── __init__.py
-│   ├── base.py               # Base pipeline class
-│   ├── loader.py             # DataLoader for CSV ingestion
-│   └── pipelines/
-│       ├── __init__.py
-│       ├── top_products.py
-│       └── reorder_rate.py
-│── run.py                    # Orchestrator script
-│── download_data.py          # Script to download Instacart dataset from Kaggle
-│── .env                      # Environment variables for credentials (ignored in git)
-│── requirements.txt          # Python dependencies
-│── README.md
+│── pipelines/               # Reusable ETL pipelines (OOP-based)
 
-## Getting Started
-### 1. Clone the repo
-git clone <repo-url>
-cd instacart_etl
+│   ├── base.py               # Base Pipeline class
 
-### 2. Create a virtual environment
+│   ├── top_selling.py        # Example: Top selling products
+
+│
+
+│── loader.py                 # Handles dataset loading
+
+│── run.py                    # Executes pipelines
+
+│── download_data.py          # Downloads raw Kaggle dataset
+
+│
+
+│── .env                      # Stores Postgres & Kaggle credentials (not committed)
+
+│── requirements.txt          # Dependencies
+
+│── README.md                 # Documentation
+
+## Setup
+
+### Clone repository
+
+git clone https://github.com/<your-username>/Instacart-ETL-Project.git
+cd Instacart-ETL-Project
+
+
+### Create & activate virtual environment
+
 python3 -m venv venv
 source venv/bin/activate   # Linux/Mac
-or
 venv\Scripts\activate      # Windows
 
-### 3. Install dependencies
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+
+### Install dependencies
+
+pip install -r requirements.txt
 
 
-The requirements.txt includes:
+### Set environment variables in .env:
 
-#### ETL and data processing
-pandas>=2.0.0
-numpy>=1.25.0
-
-#### Database connectivity
-SQLAlchemy>=2.0.0
-psycopg2-binary>=2.9.0
-
-#### Kaggle API
-kaggle>=1.5.16
-python-dotenv>=1.0.0
-
-#### Optional: progress bars
-tqdm>=4.66.0
-
-### 4. Set up environment variables
-
-Create a .env file at the project root:
-
-KAGGLE_USERNAME=your_kaggle_username
-KAGGLE_KEY=your_kaggle_api_key
-DB_USER=your_postgres_user
-DB_PASS=your_postgres_password
-DB_HOST=localhost
-DB_NAME=instacart
+KAGGLE_USERNAME=your_username
+KAGGLE_KEY=your_key
+POSTGRES_USER=your_user
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=instacart
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
 
 
-Important: Do not commit .env to git.
+### Download dataset
 
-### 5. Download the data
 python download_data.py
 
 
-This will download the Instacart CSV files into data/ and unzip them.
+### Run a pipeline
 
-### 6. Run the ETL pipelines
-python run.py
+python run.py --pipeline TopSellingProductsPipeline
 
+## Roadmap
+### Phase 1 (Current Project — Focused & Core)
 
-This script will:
+Python-based ETL pipelines with OOP
 
-Load CSVs via DataLoader
+Data ingestion via Kaggle API
 
-Run pipeline transformations
+Transformations with pandas
 
-Load results into PostgreSQL tables
+Load results into Postgres
 
-## SQL Analysis
+Write and run SQL queries (joins, window functions, etc.)
 
-#### After running the pipelines, data is stored in Postgres tables such as:
+### Phase 2 (Fork: “Instacart ETL Extended”)
 
-top_products
+When the core project is solid, a new repo can extend this stack with:
 
-reorder_rate
+Containerization → Docker for reproducibility
 
-## Best Practices Followed
+Orchestration → Airflow / Mage / Prefect to schedule and monitor pipelines
 
-No raw data or credentials in GitHub — data/ and .env are gitignored.
+Infrastructure as Code → Terraform to provision Postgres, storage, orchestration tools
 
-Modular OOP design — pipelines are reusable and extendable.
+Transformations → dbt for SQL-first modeling
 
-Environment variables for secrets and Postgres connection.
+Data Quality → Great Expectations for validation
 
-Kaggle dataset downloaded on demand.
+Monitoring → Prometheus + Grafana for observability
 
-## Next Steps / Extensions
+## Key Learning Goals
 
-Implement additional pipelines (e.g., aisle popularity, reorder patterns).
+Write clean, reusable pipelines using OOP.
 
-Expand SQL scripts to include more window functions, CTEs, and analytical queries.
+Manage environment variables and secrets securely with .env.
 
-Optionally integrate automated testing for pipeline outputs.
+Practice real SQL queries against processed tables.
 
-Containerize the ETL workflow using Docker for reproducibility.
+Understand how a small project could evolve into a production-grade data stack.
